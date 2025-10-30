@@ -1,0 +1,168 @@
+1      enter main                                                                                           | NOTE: main fucntion
+2      &argc=ffc31690 argv=ffc31724 env=ffc31738                                                            | NOTE: main function parameters
+3      &a=ffc3164c &b=ffc31650 &c=ffc31654                                                                  | NOTE: local vars a,b,c
+4                                                                                                           | NOTE: 
+5      [ARGV]                                                                                               | NOTE: 
+6      argc=4                                                                                               | NOTE: the number of arguemtns in the command line
+7      argv[0]="./a.out" &argv[0]=ffc31724 argv[0]_ptr=ffc3240f                                             | NOTE: arg 0 in the command line
+8      argv[1]="one" &argv[1]=ffc31728 argv[1]_ptr=ffc32417                                                 | NOTE: arg 1 in the command line
+9      argv[2]="two" &argv[2]=ffc3172c argv[2]_ptr=ffc3241b                                                 | NOTE: arg 2 in the command line
+10     argv[3]="three" &argv[3]=ffc31730 argv[3]_ptr=ffc3241f                                               | NOTE: arg 3 in the command line
+11                                                                                                          | NOTE: 
+12     enter A                                                                                              | NOTE: Function A
+13     [A locals ] &d=ffc31600 &e=ffc31604 &f=ffc31608                                                      | NOTE: local vars d,e,f
+14     [A params ] &x=ffc31620 &y=ffc31624                                                                  | NOTE: paramters x and y
+15                                                                                                          | NOTE: 
+16     enter B                                                                                              | NOTE: Function B
+17     [B locals ] &g=ffc315d0 &h=ffc315d4 &i=ffc315d8                                                      | NOTE: local vars g,h,i
+18     [B params ] &x=ffc315f0 &y=ffc315f4                                                                  | NOTE: function B paramters x and y
+19                                                                                                          | NOTE: 
+20     enter C                                                                                              | NOTE: Function C
+21     [C locals ] &u=ffc31584 &v=ffc31588 &w=ffc3158c &i=ffc31590 &p=ffc31594                              | NOTE: local vars u,v,w,i,p
+22     [C params ] &x=ffc315c0 &y=ffc315c4                                                                  | NOTE: local params x and y
+23                                                                                                          | NOTE: 
+24     [FP/Saved RET]                                                                                       | NOTE: 
+25     FP(C.EBP) = 0xffc31578                                                                               | NOTE: current frame pointer address which points to function C
+26     RET(EBP+4)= 0x0804966c                                                                               | NOTE: the return address as to where the function will return
+27                                                                                                          | NOTE: 
+28     [Frame Chain]                                                                                        | NOTE: 
+29     #00 FP=0xffc31578 prevFP=0xffc315b8                                                                  | NOTE: chain level C
+30     #01 FP=0xffc315b8 prevFP=0xffc315e8                                                                  | NOTE: chain level B
+31     #02 FP=0xffc315e8 prevFP=0xffc31618                                                                  | NOTE: chain level A
+32     #03 FP=0xffc31618 prevFP=0xffc31678                                                                  | NOTE: chain level main
+33     #04 FP=0xffc31678 prevFP=0x00000000                                                                  | NOTE: end of program program
+34     ... -> NULL (or limit)                                                                               | NOTE: 
+35                                                                                                          | NOTE: 
+36     [Stack Dump] from p=0xffc31584, 128 words (4B each)                                                  | NOTE: we start at address p = &u = 0xffc31584 and increment by 4 until 128 due to dump_from_stack(p,128). this is also the start of frame pointer C
+37     p[000] @ 0xffc31584 : 0x0000000a                                                                     | NOTE: C's local var u
+38     p[001] @ 0xffc31588 : 0x0000000b                                                                     | NOTE: C's local var v
+39     p[002] @ 0xffc3158c : 0x0000000c                                                                     | NOTE:C's local var w
+40     p[003] @ 0xffc31590 : 0x0000000d                                                                     | NOTE: C's local var i
+41     p[004] @ 0xffc31594 : 0xffc31584                                                                     | NOTE: C's local var p
+42     p[005] @ 0xffc31598 : 0x0804966c                                                                     | NOTE: return address for C
+43     p[006] @ 0xffc3159c : 0xd51f8200                                                                     | NOTE: some instructon
+44     p[007] @ 0xffc315a0 : 0xf7f09d20                                                                     | NOTE: some instruction
+45     p[008] @ 0xffc315a4 : 0x0804a1a9                                                                     | NOTE: some instruction
+46     p[009] @ 0xffc315a8 : 0xffc315c4                                                                     | NOTE: some instruction
+47     p[010] @ 0xffc315ac : 0x0804c000                                                                     | NOTE: some instruction
+48     p[011] @ 0xffc315b0 : 0xffc31690                                                                     | NOTE: some instruction
+49     p[012] @ 0xffc315b4 : 0xffc3241f                                                                     | NOTE: some instruction
+50     p[013] @ 0xffc315b8 : 0xffc315e8                                                                     | NOTE: EBP for function B
+51     p[014] @ 0xffc315bc : 0x080495a6                                                                     | NOTE: B's return address to func A
+52     p[015] @ 0xffc315c0 : 0x00000007                                                                     | NOTE: C's param x
+53     p[016] @ 0xffc315c4 : 0x00000008                                                                     | NOTE: C's param y
+54     p[017] @ 0xffc315c8 : 0xffc315f4                                                                     | NOTE: some instruction
+55     p[018] @ 0xffc315cc : 0xffc315d8                                                                     | NOTE: some instruction
+56     p[019] @ 0xffc315d0 : 0x00000007                                                                     | NOTE: B's local var g
+57     p[020] @ 0xffc315d4 : 0x00000008                                                                     | NOTE: B's local var h
+58     p[021] @ 0xffc315d8 : 0x00000009                                                                     | NOTE: B's local var i
+59     p[022] @ 0xffc315dc : 0xd51f8200                                                                     | NOTE: 
+60     p[023] @ 0xffc315e0 : 0xffc31690                                                                     | NOTE: 
+61     p[024] @ 0xffc315e4 : 0x0804c000                                                                     | NOTE: 
+62     p[025] @ 0xffc315e8 : 0xffc31618                                                                     | NOTE: EBP for A, this the address where B will return to
+63     p[026] @ 0xffc315ec : 0x080494e9                                                                     | NOTE: A's return address to main
+64     p[027] @ 0xffc315f0 : 0x00000004                                                                     | NOTE: B's local param x
+65     p[028] @ 0xffc315f4 : 0x00000005                                                                     | NOTE: B's local param y
+66     p[029] @ 0xffc315f8 : 0xffc31624                                                                     | NOTE: 
+67     p[030] @ 0xffc315fc : 0xffc31608                                                                     | NOTE: 
+68     p[031] @ 0xffc31600 : 0x00000004                                                                     | NOTE: A's local var d
+69     p[032] @ 0xffc31604 : 0x00000005                                                                     | NOTE: A's local var e
+70     p[033] @ 0xffc31608 : 0x00000006                                                                     | NOTE: A's local var f
+71     p[034] @ 0xffc3160c : 0xd51f8200                                                                     | NOTE: 
+72     p[035] @ 0xffc31610 : 0x0804a0ec                                                                     | NOTE: 
+73     p[036] @ 0xffc31614 : 0x0804c000                                                                     | NOTE: 
+74     p[037] @ 0xffc31618 : 0xffc31678                                                                     | NOTE: EBP for main, this is the address where A will return to
+75     p[038] @ 0xffc3161c : 0x08049425                                                                     | NOTE: main's return address to 0xffc3161c
+76     p[039] @ 0xffc31620 : 0x00000001                                                                     | NOTE: A's param x
+77     p[040] @ 0xffc31624 : 0x00000002                                                                     | NOTE: A's param y
+78     p[041] @ 0xffc31628 : 0xffc3241f                                                                     | NOTE: 
+79     p[042] @ 0xffc3162c : 0xffc31654                                                                     | NOTE: 
+80     p[043] @ 0xffc31630 : 0x00000000                                                                     | NOTE: 
+81     p[044] @ 0xffc31634 : 0xf7f09000                                                                     | NOTE: 
+82     p[045] @ 0xffc31638 : 0xffc31738                                                                     | NOTE: 
+83     p[046] @ 0xffc3163c : 0xffc31724                                                                     | NOTE: 
+84     p[047] @ 0xffc31640 : 0xf7f09000                                                                     | NOTE: 
+85     p[048] @ 0xffc31644 : 0xf7f382d0                                                                     | NOTE: 
+86     p[049] @ 0xffc31648 : 0x00000000                                                                     | NOTE: 
+87     p[050] @ 0xffc3164c : 0x00000001                                                                     | NOTE: 
+88     p[051] @ 0xffc31650 : 0x00000002                                                                     | NOTE: 
+89     p[052] @ 0xffc31654 : 0x00000003                                                                     | NOTE: 
+90     p[053] @ 0xffc31658 : 0x00000004                                                                     | NOTE: 
+91     p[054] @ 0xffc3165c : 0xd51f8200                                                                     | NOTE: 
+92     p[055] @ 0xffc31660 : 0x00000004                                                                     | NOTE: 
+93     p[056] @ 0xffc31664 : 0xffc31724                                                                     | NOTE: 
+94     p[057] @ 0xffc31668 : 0xffc31690                                                                     | NOTE: 
+95     p[058] @ 0xffc3166c : 0x00000000                                                                     | NOTE: 
+96     p[059] @ 0xffc31670 : 0xf7f09000                                                                     | NOTE: 
+97     p[060] @ 0xffc31674 : 0xf7f09000                                                                     | NOTE: 
+98     p[061] @ 0xffc31678 : 0x00000000                                                                     | NOTE: EBP 
+99     p[062] @ 0xffc3167c : 0xf7d3aed5                                                                     | NOTE: 
+100    p[063] @ 0xffc31680 : 0xf7f09000                                                                     | NOTE: 
+101    p[064] @ 0xffc31684 : 0xf7f09000                                                                     | NOTE: 
+102    p[065] @ 0xffc31688 : 0x00000000                                                                     | NOTE: 
+103    p[066] @ 0xffc3168c : 0xf7d3aed5                                                                     | NOTE: 
+104    p[067] @ 0xffc31690 : 0x00000004                                                                     | NOTE: 
+105    p[068] @ 0xffc31694 : 0xffc31724                                                                     | NOTE: 
+106    p[069] @ 0xffc31698 : 0xffc31738                                                                     | NOTE: 
+107    p[070] @ 0xffc3169c : 0xffc316b4                                                                     | NOTE: 
+108    p[071] @ 0xffc316a0 : 0xf7f09000                                                                     | NOTE: 
+109    p[072] @ 0xffc316a4 : 0x00000000                                                                     | NOTE: 
+110    p[073] @ 0xffc316a8 : 0xffc31708                                                                     | NOTE: 
+111    p[074] @ 0xffc316ac : 0x00000000                                                                     | NOTE: 
+112    p[075] @ 0xffc316b0 : 0xf7f53000                                                                     | NOTE: 
+113    p[076] @ 0xffc316b4 : 0x00000000                                                                     | NOTE: 
+114    p[077] @ 0xffc316b8 : 0xf7f09000                                                                     | NOTE: 
+115    p[078] @ 0xffc316bc : 0xf7f09000                                                                     | NOTE: 
+116    p[079] @ 0xffc316c0 : 0x00000000                                                                     | NOTE: 
+117    p[080] @ 0xffc316c4 : 0x757dcb1c                                                                     | NOTE: 
+118    p[081] @ 0xffc316c8 : 0x540dcd0c                                                                     | NOTE: 
+119    p[082] @ 0xffc316cc : 0x00000000                                                                     | NOTE: 
+120    p[083] @ 0xffc316d0 : 0x00000000                                                                     | NOTE: 
+121    p[084] @ 0xffc316d4 : 0x00000000                                                                     | NOTE: 
+122    p[085] @ 0xffc316d8 : 0x00000004                                                                     | NOTE: 
+123    p[086] @ 0xffc316dc : 0x080490c0                                                                     | NOTE: 
+124    p[087] @ 0xffc316e0 : 0x00000000                                                                     | NOTE: 
+125    p[088] @ 0xffc316e4 : 0xf7f3dad4                                                                     | NOTE: 
+126    p[089] @ 0xffc316e8 : 0xf7f382d0                                                                     | NOTE: 
+127    p[090] @ 0xffc316ec : 0x0804c000                                                                     | NOTE: 
+128    p[091] @ 0xffc316f0 : 0x00000004                                                                     | NOTE: 
+129    p[092] @ 0xffc316f4 : 0x080490c0                                                                     | NOTE: 
+130    p[093] @ 0xffc316f8 : 0x00000000                                                                     | NOTE: 
+131    p[094] @ 0xffc316fc : 0x080490f6                                                                     | NOTE: 
+132    p[095] @ 0xffc31700 : 0x080492ef                                                                     | NOTE: 
+133    p[096] @ 0xffc31704 : 0x00000004                                                                     | NOTE: 
+134    p[097] @ 0xffc31708 : 0xffc31724                                                                     | NOTE: 
+135    p[098] @ 0xffc3170c : 0x08049730                                                                     | NOTE: 
+136    p[099] @ 0xffc31710 : 0x080497a0                                                                     | NOTE: 
+137    p[100] @ 0xffc31714 : 0xf7f382d0                                                                     | NOTE: 
+138    p[101] @ 0xffc31718 : 0xffc3171c                                                                     | NOTE: 
+139    p[102] @ 0xffc3171c : 0x0000001c                                                                     | NOTE: 
+140    p[103] @ 0xffc31720 : 0x00000004                                                                     | NOTE: 
+141    p[104] @ 0xffc31724 : 0xffc3240f                                                                     | NOTE: 
+142    p[105] @ 0xffc31728 : 0xffc32417                                                                     | NOTE: 
+143    p[106] @ 0xffc3172c : 0xffc3241b                                                                     | NOTE: 
+144    p[107] @ 0xffc31730 : 0xffc3241f                                                                     | NOTE: 
+145    p[108] @ 0xffc31734 : 0x00000000                                                                     | NOTE: 
+146    p[109] @ 0xffc31738 : 0xffc32425                                                                     | NOTE: 
+147    p[110] @ 0xffc3173c : 0xffc32435                                                                     | NOTE: 
+148    p[111] @ 0xffc31740 : 0xffc32487                                                                     | NOTE: 
+149    p[112] @ 0xffc31744 : 0xffc3249a                                                                     | NOTE: 
+150    p[113] @ 0xffc31748 : 0xffc324ae                                                                     | NOTE: 
+151    p[114] @ 0xffc3174c : 0xffc324db                                                                     | NOTE: 
+152    p[115] @ 0xffc31750 : 0xffc324f2                                                                     | NOTE: 
+153    p[116] @ 0xffc31754 : 0xffc3251e                                                                     | NOTE: 
+154    p[117] @ 0xffc31758 : 0xffc3253e                                                                     | NOTE: 
+155    p[118] @ 0xffc3175c : 0xffc32567                                                                     | NOTE: 
+156    p[119] @ 0xffc31760 : 0xffc3257b                                                                     | NOTE: 
+157    p[120] @ 0xffc31764 : 0xffc32592                                                                     | NOTE: 
+158    p[121] @ 0xffc31768 : 0xffc325a5                                                                     | NOTE: 
+159    p[122] @ 0xffc3176c : 0xffc325c1                                                                     | NOTE: 
+160    p[123] @ 0xffc31770 : 0xffc325e7                                                                     | NOTE: 
+161    p[124] @ 0xffc31774 : 0xffc325f8                                                                     | NOTE: 
+162    p[125] @ 0xffc31778 : 0xffc32613                                                                     | NOTE: 
+163    p[126] @ 0xffc3177c : 0xffc32628                                                                     | NOTE: 
+164    p[127] @ 0xffc31780 : 0xffc3265c                                                                     | NOTE: 
+165    exit C                                                                                               | NOTE: exit C
+166    exit B                                                                                               | NOTE: exit B
+167    exit A                                                                                               | NOTE: exit A
+168    exit main                                                                                            | NOTE: exit main, program is finished

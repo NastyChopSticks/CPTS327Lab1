@@ -1,0 +1,168 @@
+enter main
+&argc=ffc31690 argv=ffc31724 env=ffc31738
+&a=ffc3164c &b=ffc31650 &c=ffc31654
+
+[ARGV]
+argc=4
+ argv[0]="./a.out" &argv[0]=ffc31724 argv[0]_ptr=ffc3240f
+ argv[1]="one" &argv[1]=ffc31728 argv[1]_ptr=ffc32417
+ argv[2]="two" &argv[2]=ffc3172c argv[2]_ptr=ffc3241b
+ argv[3]="three" &argv[3]=ffc31730 argv[3]_ptr=ffc3241f
+
+enter A
+[A locals ] &d=ffc31600 &e=ffc31604 &f=ffc31608
+[A params ] &x=ffc31620 &y=ffc31624
+
+enter B
+[B locals ] &g=ffc315d0 &h=ffc315d4 &i=ffc315d8
+[B params ] &x=ffc315f0 &y=ffc315f4
+
+enter C
+[C locals ] &u=ffc31584 &v=ffc31588 &w=ffc3158c &i=ffc31590 &p=ffc31594
+[C params ] &x=ffc315c0 &y=ffc315c4
+
+[FP/Saved RET]
+ FP(C.EBP) = 0xffc31578
+ RET(EBP+4)= 0x0804966c
+
+[Frame Chain]
+ #00 FP=0xffc31578 prevFP=0xffc315b8
+ #01 FP=0xffc315b8 prevFP=0xffc315e8
+ #02 FP=0xffc315e8 prevFP=0xffc31618
+ #03 FP=0xffc31618 prevFP=0xffc31678
+ #04 FP=0xffc31678 prevFP=0x00000000
+ ... -> NULL (or limit)
+
+[Stack Dump] from p=0xffc31584, 128 words (4B each)
+ p[000] @ 0xffc31584 : 0x0000000a
+ p[001] @ 0xffc31588 : 0x0000000b
+ p[002] @ 0xffc3158c : 0x0000000c
+ p[003] @ 0xffc31590 : 0x0000000d
+ p[004] @ 0xffc31594 : 0xffc31584
+ p[005] @ 0xffc31598 : 0x0804966c
+ p[006] @ 0xffc3159c : 0xd51f8200
+ p[007] @ 0xffc315a0 : 0xf7f09d20
+ p[008] @ 0xffc315a4 : 0x0804a1a9
+ p[009] @ 0xffc315a8 : 0xffc315c4
+ p[010] @ 0xffc315ac : 0x0804c000
+ p[011] @ 0xffc315b0 : 0xffc31690
+ p[012] @ 0xffc315b4 : 0xffc3241f
+ p[013] @ 0xffc315b8 : 0xffc315e8
+ p[014] @ 0xffc315bc : 0x080495a6
+ p[015] @ 0xffc315c0 : 0x00000007
+ p[016] @ 0xffc315c4 : 0x00000008
+ p[017] @ 0xffc315c8 : 0xffc315f4
+ p[018] @ 0xffc315cc : 0xffc315d8
+ p[019] @ 0xffc315d0 : 0x00000007
+ p[020] @ 0xffc315d4 : 0x00000008
+ p[021] @ 0xffc315d8 : 0x00000009
+ p[022] @ 0xffc315dc : 0xd51f8200
+ p[023] @ 0xffc315e0 : 0xffc31690
+ p[024] @ 0xffc315e4 : 0x0804c000
+ p[025] @ 0xffc315e8 : 0xffc31618
+ p[026] @ 0xffc315ec : 0x080494e9
+ p[027] @ 0xffc315f0 : 0x00000004
+ p[028] @ 0xffc315f4 : 0x00000005
+ p[029] @ 0xffc315f8 : 0xffc31624
+ p[030] @ 0xffc315fc : 0xffc31608
+ p[031] @ 0xffc31600 : 0x00000004
+ p[032] @ 0xffc31604 : 0x00000005
+ p[033] @ 0xffc31608 : 0x00000006
+ p[034] @ 0xffc3160c : 0xd51f8200
+ p[035] @ 0xffc31610 : 0x0804a0ec
+ p[036] @ 0xffc31614 : 0x0804c000
+ p[037] @ 0xffc31618 : 0xffc31678
+ p[038] @ 0xffc3161c : 0x08049425
+ p[039] @ 0xffc31620 : 0x00000001
+ p[040] @ 0xffc31624 : 0x00000002
+ p[041] @ 0xffc31628 : 0xffc3241f
+ p[042] @ 0xffc3162c : 0xffc31654
+ p[043] @ 0xffc31630 : 0x00000000
+ p[044] @ 0xffc31634 : 0xf7f09000
+ p[045] @ 0xffc31638 : 0xffc31738
+ p[046] @ 0xffc3163c : 0xffc31724
+ p[047] @ 0xffc31640 : 0xf7f09000
+ p[048] @ 0xffc31644 : 0xf7f382d0
+ p[049] @ 0xffc31648 : 0x00000000
+ p[050] @ 0xffc3164c : 0x00000001
+ p[051] @ 0xffc31650 : 0x00000002
+ p[052] @ 0xffc31654 : 0x00000003
+ p[053] @ 0xffc31658 : 0x00000004
+ p[054] @ 0xffc3165c : 0xd51f8200
+ p[055] @ 0xffc31660 : 0x00000004
+ p[056] @ 0xffc31664 : 0xffc31724
+ p[057] @ 0xffc31668 : 0xffc31690
+ p[058] @ 0xffc3166c : 0x00000000
+ p[059] @ 0xffc31670 : 0xf7f09000
+ p[060] @ 0xffc31674 : 0xf7f09000
+ p[061] @ 0xffc31678 : 0x00000000
+ p[062] @ 0xffc3167c : 0xf7d3aed5
+ p[063] @ 0xffc31680 : 0xf7f09000
+ p[064] @ 0xffc31684 : 0xf7f09000
+ p[065] @ 0xffc31688 : 0x00000000
+ p[066] @ 0xffc3168c : 0xf7d3aed5
+ p[067] @ 0xffc31690 : 0x00000004
+ p[068] @ 0xffc31694 : 0xffc31724
+ p[069] @ 0xffc31698 : 0xffc31738
+ p[070] @ 0xffc3169c : 0xffc316b4
+ p[071] @ 0xffc316a0 : 0xf7f09000
+ p[072] @ 0xffc316a4 : 0x00000000
+ p[073] @ 0xffc316a8 : 0xffc31708
+ p[074] @ 0xffc316ac : 0x00000000
+ p[075] @ 0xffc316b0 : 0xf7f53000
+ p[076] @ 0xffc316b4 : 0x00000000
+ p[077] @ 0xffc316b8 : 0xf7f09000
+ p[078] @ 0xffc316bc : 0xf7f09000
+ p[079] @ 0xffc316c0 : 0x00000000
+ p[080] @ 0xffc316c4 : 0x757dcb1c
+ p[081] @ 0xffc316c8 : 0x540dcd0c
+ p[082] @ 0xffc316cc : 0x00000000
+ p[083] @ 0xffc316d0 : 0x00000000
+ p[084] @ 0xffc316d4 : 0x00000000
+ p[085] @ 0xffc316d8 : 0x00000004
+ p[086] @ 0xffc316dc : 0x080490c0
+ p[087] @ 0xffc316e0 : 0x00000000
+ p[088] @ 0xffc316e4 : 0xf7f3dad4
+ p[089] @ 0xffc316e8 : 0xf7f382d0
+ p[090] @ 0xffc316ec : 0x0804c000
+ p[091] @ 0xffc316f0 : 0x00000004
+ p[092] @ 0xffc316f4 : 0x080490c0
+ p[093] @ 0xffc316f8 : 0x00000000
+ p[094] @ 0xffc316fc : 0x080490f6
+ p[095] @ 0xffc31700 : 0x080492ef
+ p[096] @ 0xffc31704 : 0x00000004
+ p[097] @ 0xffc31708 : 0xffc31724
+ p[098] @ 0xffc3170c : 0x08049730
+ p[099] @ 0xffc31710 : 0x080497a0
+ p[100] @ 0xffc31714 : 0xf7f382d0
+ p[101] @ 0xffc31718 : 0xffc3171c
+ p[102] @ 0xffc3171c : 0x0000001c
+ p[103] @ 0xffc31720 : 0x00000004
+ p[104] @ 0xffc31724 : 0xffc3240f
+ p[105] @ 0xffc31728 : 0xffc32417
+ p[106] @ 0xffc3172c : 0xffc3241b
+ p[107] @ 0xffc31730 : 0xffc3241f
+ p[108] @ 0xffc31734 : 0x00000000
+ p[109] @ 0xffc31738 : 0xffc32425
+ p[110] @ 0xffc3173c : 0xffc32435
+ p[111] @ 0xffc31740 : 0xffc32487
+ p[112] @ 0xffc31744 : 0xffc3249a
+ p[113] @ 0xffc31748 : 0xffc324ae
+ p[114] @ 0xffc3174c : 0xffc324db
+ p[115] @ 0xffc31750 : 0xffc324f2
+ p[116] @ 0xffc31754 : 0xffc3251e
+ p[117] @ 0xffc31758 : 0xffc3253e
+ p[118] @ 0xffc3175c : 0xffc32567
+ p[119] @ 0xffc31760 : 0xffc3257b
+ p[120] @ 0xffc31764 : 0xffc32592
+ p[121] @ 0xffc31768 : 0xffc325a5
+ p[122] @ 0xffc3176c : 0xffc325c1
+ p[123] @ 0xffc31770 : 0xffc325e7
+ p[124] @ 0xffc31774 : 0xffc325f8
+ p[125] @ 0xffc31778 : 0xffc32613
+ p[126] @ 0xffc3177c : 0xffc32628
+ p[127] @ 0xffc31780 : 0xffc3265c
+exit C
+exit B
+exit A
+exit main
